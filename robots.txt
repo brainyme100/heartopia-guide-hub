@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://heartopia-guide-hub.pages.dev/sitemap.xml
+Sitemap: https://heartopia-guide-hub.17849385009.workers.dev/sitemap.xml
