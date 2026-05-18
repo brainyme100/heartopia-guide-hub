@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heartopia Guide Hub - Starter Routes, Map Notes, Bug Tracker</title>
+    <meta
+      name="description"
+      content="Heartopia Guide Hub gives new players starter routes, hobby guides, map notes, checklist tools, and player-reported bug tracking."
+    />
+    <meta property="og:title" content="Heartopia Guide Hub" />
+    <meta property="og:description" content="Starter routes, map notes, hobby checklists, and update tracking for Heartopia players." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4025700/6752380746cc6ca97c3b3af3512ede6847124eb1/ss_6752380746cc6ca97c3b3af3512ede6847124eb1.1920x1080.jpg?t=1778230110" />
+    <link rel="canonical" href="https://heartopia-guide-hub.pages.dev/" />
+    <meta name="theme-color" content="#f7fbf2" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Heartopia Guide Hub home">
+        <span class="brand-mark">H</span>
+        <span>Heartopia Guide Hub</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#guides">Guides</a>
+        <a href="#map">Map</a>
+        <a href="#bugs">Reports</a>
+        <a href="#launch">Launch Plan</a>
+        <a href="#pro">Pro</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <img
+          class="hero-media"
+          src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4025700/6752380746cc6ca97c3b3af3512ede6847124eb1/ss_6752380746cc6ca97c3b3af3512ede6847124eb1.1920x1080.jpg?t=1778230110"
+          alt="Heartopia town scene"
+        />
+        <div class="hero-shade"></div>
+        <div class="hero-inner">
+          <p class="eyebrow">Unofficial player guide</p>
+          <h1 id="page-title">Heartopia Guide Hub</h1>
+          <p class="hero-copy">
+            Starter routes, hobby checklists, map notes, and community bug reports for players who want a calm path through a very busy town.
+          </p>
+          <form class="hero-search" role="search" aria-label="Search guides">
+            <i data-lucide="search" aria-hidden="true"></i>
+            <input id="guideSearch" type="search" placeholder="Search fishing, cooking, gardening, housing..." autocomplete="off" />
+          </form>
+          <div class="hero-actions">
+            <a class="primary-action" href="#guides">
+              <i data-lucide="map" aria-hidden="true"></i>
+              Start planning
+            </a>
+            <button class="icon-action" id="randomGuide" type="button" aria-label="Suggest a guide" title="Suggest a guide">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-panel" aria-label="Quick planning tools">
+        <div class="stat">
+          <span>Launch window</span>
+          <strong>Jan 2026</strong>
+        </div>
+        <div class="stat">
+          <span>Best first niche</span>
+          <strong>English guides</strong>
+        </div>
+        <div class="stat">
+          <span>MVP revenue path</span>
+          <strong>Ads first</strong>
+        </div>
+        <div class="stat">
+          <span>Paid layer</span>
+          <strong>Pro planner</strong>
+        </div>
+      </section>
+
+      <section class="launch-strip" id="launch" aria-labelledby="launch-title">
+        <div>
+          <p class="eyebrow">10-day validation sprint</p>
+          <h2 id="launch-title">Ship fast, then let search data choose the winners.</h2>
+        </div>
+        <ol>
+          <li><strong>Day 1-2:</strong> publish 10 search pages and submit sitemap.</li>
+          <li><strong>Day 3-5:</strong> answer real player questions and build backlinks.</li>
+          <li><strong>Day 6-8:</strong> double down on pages with impressions.</li>
+          <li><strong>Day 9-10:</strong> test email waitlist, ad readiness, and paid planner interest.</li>
+        </ol>
+      </section>
+
+      <section class="workspace" id="guides" aria-labelledby="guides-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Player intent</p>
+            <h2 id="guides-title">Guides people search for first</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Guide filters">
+            <button class="active" data-filter="all" type="button">All</button>
+            <button data-filter="starter" type="button">Starter</button>
+            <button data-filter="hobby" type="button">Hobby</button>
+            <button data-filter="home" type="button">Home</button>
+          </div>
+        </div>
+
+        <div class="guide-layout">
+          <div class="guide-list" id="guideList" aria-live="polite"></div>
+
+          <aside class="planner" aria-labelledby="planner-title">
+            <div class="planner-title">
+              <i data-lucide="calendar-check" aria-hidden="true"></i>
+              <h3 id="planner-title">Daily route</h3>
+            </div>
+            <label class="select-row" for="playStyle">
+              <span>Play style</span>
+              <select id="playStyle">
+                <option value="casual">Casual 30 min</option>
+                <option value="builder">Home builder</option>
+                <option value="collector">Collector</option>
+              </select>
+            </label>
+            <ol class="route-list" id="routeList"></ol>
+            <button class="wide-action" id="copyRoute" type="button">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              Copy route
+            </button>
+            <p class="microcopy" id="copyStatus" role="status"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content-index" aria-labelledby="content-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SEO launch pages</p>
+            <h2 id="content-title">First pages to publish</h2>
+          </div>
+        </div>
+        <div class="article-grid">
+          <a class="article-link" href="guides/beginner-guide.html">Heartopia beginner guide</a>
+          <a class="article-link" href="guides/fishing-guide.html">Heartopia fishing guide</a>
+          <a class="article-link" href="guides/gardening-guide.html">Heartopia gardening guide</a>
+          <a class="article-link" href="guides/cooking-guide.html">Heartopia cooking guide</a>
+          <a class="article-link" href="guides/map-locations.html">Heartopia map locations</a>
+          <a class="article-link" href="guides/daily-routine.html">Heartopia daily routine</a>
+          <a class="article-link" href="guides/house-layout-ideas.html">Heartopia house layout ideas</a>
+          <a class="article-link" href="guides/pets-guide.html">Heartopia pets guide</a>
+          <a class="article-link" href="guides/materials-locations.html">Heartopia materials locations</a>
+          <a class="article-link" href="guides/bugs-known-issues.html">Heartopia bugs and known issues</a>
+        </div>
+      </section>
+
+      <section class="map-section" id="map" aria-labelledby="map-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Map content engine</p>
+            <h2 id="map-title">Starter town map notes</h2>
+          </div>
+          <a class="text-link" href="https://store.steampowered.com/app/4025700/Heartopia/" target="_blank" rel="noreferrer">Steam page</a>
+        </div>
+
+        <div class="map-grid">
+          <div class="map-board" role="img" aria-label="Illustrative Heartopia starter map with clickable zones">
+            <button class="map-pin active" style="--x: 22%; --y: 38%" data-zone="Harbor" type="button">Harbor</button>
+            <button class="map-pin" style="--x: 48%; --y: 32%" data-zone="Town Square" type="button">Square</button>
+            <button class="map-pin" style="--x: 69%; --y: 55%" data-zone="Garden Slope" type="button">Garden</button>
+            <button class="map-pin" style="--x: 38%; --y: 70%" data-zone="Home Plot" type="button">Home</button>
+          </div>
+          <div class="zone-panel">
+            <p class="eyebrow">Selected zone</p>
+            <h3 id="zoneName">Harbor</h3>
+            <p id="zoneText">Early fishing, daily pickup loops, and screenshot-friendly routes for new players.</p>
+            <ul id="zoneTasks"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="reports" id="bugs" aria-labelledby="bugs-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Community loop</p>
+            <h2 id="bugs-title">Bug and guide request board</h2>
+          </div>
+          <button class="secondary-action" id="clearReports" type="button">
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            Clear local
+          </button>
+        </div>
+
+        <div class="report-layout">
+          <form class="report-form" id="reportForm">
+            <label>
+              <span>Type</span>
+              <select name="type">
+                <option>Guide request</option>
+                <option>Bug report</option>
+                <option>Map correction</option>
+              </select>
+            </label>
+            <label>
+              <span>Title</span>
+              <input name="title" required maxlength="80" placeholder="Where is the early fishing route?" />
+            </label>
+            <label>
+              <span>Details</span>
+              <textarea name="details" rows="4" required maxlength="260" placeholder="Add the player question, bug steps, or missing location."></textarea>
+            </label>
+            <button class="wide-action" type="submit">
+              <i data-lucide="send" aria-hidden="true"></i>
+              Submit
+            </button>
+          </form>
+          <div class="report-list" id="reportList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="money-section" id="pro" aria-labelledby="money-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Monetization test</p>
+            <h2 id="money-title">Where this can earn</h2>
+          </div>
+        </div>
+        <div class="money-grid">
+          <article>
+            <i data-lucide="badge-dollar-sign" aria-hidden="true"></i>
+            <h3>Ad pages</h3>
+            <p>Build evergreen pages around searches like fishing routes, best early crops, house layouts, and map locations.</p>
+          </article>
+          <article>
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <h3>Pro planner</h3>
+            <p>Charge a small monthly plan for saved routes, checklist sync, update alerts, and printable collection sheets.</p>
+          </article>
+          <article>
+            <i data-lucide="mail-plus" aria-hidden="true"></i>
+            <h3>Email list</h3>
+            <p>Collect update subscribers before payment exists. A small list is enough to validate whether people return.</p>
+          </article>
+        </div>
+        <div class="ad-slot" aria-label="Example ad placement">
+          <span>Example display ad slot</span>
+          <strong>728 x 90</strong>
+        </div>
+        <form class="waitlist" id="waitlistForm" data-netlify="true" name="heartopia-pro-waitlist">
+          <div>
+            <p class="eyebrow">Pro waitlist</p>
+            <h3>Validate paid demand before building accounts.</h3>
+            <p>Collect emails from players who want saved routes, printable checklists, update alerts, and map filters.</p>
+          </div>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" required placeholder="player@example.com" />
+          </label>
+          <button class="wide-action" type="submit">
+            <i data-lucide="mail-plus" aria-hidden="true"></i>
+            Join waitlist
+          </button>
+          <p class="microcopy" id="waitlistStatus" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
